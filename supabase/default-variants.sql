@@ -8,7 +8,7 @@ returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if not exists (select 1 from public.product_variants where product_id = new.id) then
     insert into public.product_variants (product_id, name, sku, sort_order)
-    values (new.id, 'Standard', 'auto-default', 0);
+    values (new.id, 'Standard', 'auto-default-' || new.id, 0);
   end if;
   return new;
 end $$;
@@ -20,9 +20,9 @@ create trigger products_default_variant after insert on public.products
 create or replace function public.retire_default_variant()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if coalesce(new.sku, '') <> 'auto-default' then
+  if coalesce(new.sku, '') not like 'auto-default-%' then
     update public.product_variants set is_active = false
-      where product_id = new.product_id and sku = 'auto-default' and is_active;
+      where product_id = new.product_id and sku like 'auto-default-%' and is_active;
   end if;
   return new;
 end $$;
@@ -34,7 +34,8 @@ create trigger variants_retire_default after insert on public.product_variants
 revoke execute on function public.ensure_default_variant() from public, anon, authenticated;
 revoke execute on function public.retire_default_variant() from public, anon, authenticated;
 
+-- SKUs are unique, so each default variant gets 'auto-default-<product id>'.
 -- Backfill: existing products with no variant at all
 insert into public.product_variants (product_id, name, sku, sort_order)
-select p.id, 'Standard', 'auto-default', 0 from public.products p
+select p.id, 'Standard', 'auto-default-' || p.id, 0 from public.products p
 where not exists (select 1 from public.product_variants v where v.product_id = p.id);
