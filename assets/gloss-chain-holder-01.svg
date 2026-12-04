@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="VV BEAUTY Gloss Chain Holder: a gold chain with a clasp holding a lip gloss tube">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#FBF1EA"/>
+      <stop offset=".65" stop-color="#F3DCD2"/>
+      <stop offset="1" stop-color="#E7C3B6"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3DDA4"/>
+      <stop offset=".45" stop-color="#C9A46A"/>
+      <stop offset="1" stop-color="#8E6A35"/>
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B0485F"/>
+      <stop offset=".35" stop-color="#E77D91"/>
+      <stop offset="1" stop-color="#9C3550"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2A0416"/>
+      <stop offset=".4" stop-color="#5A0E33"/>
+      <stop offset="1" stop-color="#2A0416"/>
+    </linearGradient>
+    <g id="link">
+      <ellipse rx="17" ry="10" fill="none" stroke="url(#gold)" stroke-width="6"/>
+    </g>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#5A0E33" flood-opacity=".22"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <ellipse cx="400" cy="905" rx="210" ry="26" fill="#5A0E33" opacity=".10"/>
+
+  <g filter="url(#sh)">
+    <!-- chain loop: links along an arc from top -->
+    <g>
+      <use href="#link" transform="translate(400 120) rotate(0)"/>
+      <use href="#link" transform="translate(366 126) rotate(-18)"/>
+      <use href="#link" transform="translate(334 140) rotate(-34)"/>
+      <use href="#link" transform="translate(307 162) rotate(-50)"/>
+      <use href="#link" transform="translate(287 190) rotate(-64)"/>
+      <use href="#link" transform="translate(275 222) rotate(-78)"/>
+      <use href="#link" transform="translate(272 256) rotate(-90)"/>
+      <use href="#link" transform="translate(278 290) rotate(-104)"/>
+      <use href="#link" transform="translate(292 321) rotate(-118)"/>
+      <use href="#link" transform="translate(313 348) rotate(-132)"/>
+      <use href="#link" transform="translate(340 368) rotate(-148)"/>
+      <use href="#link" transform="translate(434 126) rotate(18)"/>
+      <use href="#link" transform="translate(466 140) rotate(34)"/>
+      <use href="#link" transform="translate(493 162) rotate(50)"/>
+      <use href="#link" transform="translate(513 190) rotate(64)"/>
+      <use href="#link" transform="translate(525 222) rotate(78)"/>
+      <use href="#link" transform="translate(528 256) rotate(90)"/>
+      <use href="#link" transform="translate(522 290) rotate(104)"/>
+      <use href="#link" transform="translate(508 321) rotate(118)"/>
+      <use href="#link" transform="translate(487 348) rotate(132)"/>
+      <use href="#link" transform="translate(460 368) rotate(148)"/>
+      <use href="#link" transform="translate(372 382) rotate(-165)"/>
+      <use href="#link" transform="translate(428 382) rotate(165)"/>
+    </g>
+
+    <!-- lobster clasp -->
+    <g transform="translate(400 392)">
+      <circle cy="-6" r="12" fill="none" stroke="url(#gold)" stroke-width="6"/>
+      <path d="M-14 8 C-26 30 -20 62 0 70 C20 62 26 30 14 8 Z" fill="url(#gold)"/>
+      <path d="M-6 20 C-10 36 -6 52 4 58" fill="none" stroke="#FBF1EA" stroke-width="3" opacity=".6"/>
+    </g>
+
+    <!-- short drop chain -->
+    <use href="#link" transform="translate(400 482) rotate(90)"/>
+    <use href="#link" transform="translate(400 508) rotate(0) scale(.8)"/>
+
+    <!-- holder ring/collar around the gloss cap -->
+    <rect x="340" y="522" width="120" height="30" rx="10" fill="url(#gold)"/>
+    <rect x="352" y="530" width="96" height="5" rx="2.5" fill="#FBF1EA" opacity=".55"/>
+
+    <!-- gloss tube -->
+    <rect x="352" y="548" width="96" height="120" rx="12" fill="url(#cap)"/>
+    <rect x="352" y="662" width="96" height="14" fill="url(#gold)"/>
+    <rect x="340" y="674" width="120" height="210" rx="26" fill="url(#tube)"/>
+    <rect x="358" y="694" width="14" height="164" rx="7" fill="#fff" opacity=".35"/>
+    <text x="408" y="787" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="2" font-style="italic" fill="#FBF1EA" opacity=".9" transform="rotate(-90 408 779)">GLOSSY BY VV BEAUTY</text>
+  </g>
+
+  <text x="400" y="960" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="6" fill="#5A0E33" opacity=".7">VV BEAUTY</text>
+</svg>

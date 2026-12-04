@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /order-received/
+Disallow: /account/
+
+Sitemap: https://vvbeautycmr.com/sitemap.xml
