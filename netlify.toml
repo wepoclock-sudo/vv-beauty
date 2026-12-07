@@ -1,0 +1,3 @@
+# Lets Netlify Image CDN resize and convert the product photos stored in Supabase.
+[images]
+  remote_images = ['https://klumqswklsbuuwpbmqxc\.supabase\.co/storage/v1/object/public/.*']
