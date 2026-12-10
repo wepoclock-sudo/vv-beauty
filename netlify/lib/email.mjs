@@ -48,7 +48,9 @@ export const itemsTable = (items, t) =>
 export const totals = (o, t) =>
   `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px">` +
   row(t.subtotal, money(o.subtotal_xaf)) +
-  row(t.delivery, o.delivery_fee_xaf ? money(o.delivery_fee_xaf) : t.free) +
+  (o.fulfilment === 'pickup' && !o.delivery_fee_xaf
+    ? row(t.pickRow || t.pick || t.delivery, t.pickFree || t.free)
+    : row(t.delivery, o.delivery_fee_xaf ? money(o.delivery_fee_xaf) : t.free)) +
   `<tr><td colspan="2" style="border-top:1px solid ${C.line};height:6px;line-height:6px">&nbsp;</td></tr>` +
   row(t.total, `<span style="color:${C.bord}">${money(o.total_xaf)}</span>`, true) +
   `</table>`;
