@@ -30,7 +30,7 @@ const T = {
     intro: 'We have received your order and our team is getting it ready. Here is a summary for your records.',
     orderNo: 'Order number', date: 'Date',
     items: 'Your order', qty: 'Qty', shade: 'Shade',
-    subtotal: 'Subtotal', delivery: 'Delivery', free: 'Free', total: 'Total',
+    subtotal: 'Subtotal', delivery: 'Delivery', free: 'Free', pickRow: 'Store pickup', pickFree: 'Free', total: 'Total',
     payTitle: 'Pay by mobile money',
     payDial: 'Dial this code on your phone to pay:',
     payTo: 'Recipient', payNote: 'Your order is prepared once our team confirms your payment.',
@@ -52,7 +52,7 @@ const T = {
     intro: 'Nous avons bien reçu votre commande et notre équipe la prépare. Voici un récapitulatif à conserver.',
     orderNo: 'Numéro de commande', date: 'Date',
     items: 'Votre commande', qty: 'Qté', shade: 'Teinte',
-    subtotal: 'Sous-total', delivery: 'Livraison', free: 'Gratuite', total: 'Total',
+    subtotal: 'Sous-total', delivery: 'Livraison', free: 'Gratuite', pickRow: 'Retrait en boutique', pickFree: 'Gratuit', total: 'Total',
     payTitle: 'Payer par mobile money',
     payDial: 'Composez ce code sur votre téléphone pour payer :',
     payTo: 'Bénéficiaire', payNote: 'Votre commande est préparée dès que notre équipe a confirmé votre paiement.',
@@ -118,7 +118,9 @@ ${h2(t.next)}
     ...items.map((i) => `- ${i.product_name} (${i.shade_name}) × ${i.quantity}: ${money(i.line_total_xaf)}`),
     '',
     `${t.subtotal}: ${money(o.subtotal_xaf)}`,
-    `${t.delivery}: ${o.delivery_fee_xaf ? money(o.delivery_fee_xaf) : t.free}`,
+    o.fulfilment === 'pickup' && !o.delivery_fee_xaf
+      ? `${t.pickRow}: ${t.pickFree}`
+      : `${t.delivery}: ${o.delivery_fee_xaf ? money(o.delivery_fee_xaf) : t.free}`,
     `${t.total}: ${money(o.total_xaf)}`,
     '',
     `${t.payTitle} (${pay.n}): ${code}`,
